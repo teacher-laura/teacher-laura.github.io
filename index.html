@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Juegos interactivos de Laura</title>
+<meta name="description" content="Juegos interactivos en inglés para Infantil y Primaria, pensados para la pizarra digital.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --paper: #fffaf1;
+    --ink: #2b2a33;
+    --soft: #6b6878;
+    --line: #ece3d3;
+    --card: #ffffff;
+    --body: #ff8a5b;
+    --numbers: #3fa7d6;
+    --words: #59b36b;
+    --nature: #b07cd8;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: "Nunito", system-ui, sans-serif;
+    color: var(--ink);
+    background:
+      radial-gradient(circle at 1px 1px, #efe4cf 1px, transparent 0) 0 0 / 22px 22px,
+      var(--paper);
+    min-height: 100vh;
+  }
+  header {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 56px 24px 24px;
+  }
+  h1 {
+    font-family: "Fredoka", sans-serif;
+    font-weight: 600;
+    font-size: clamp(2rem, 5vw, 3.2rem);
+    line-height: 1.1;
+    margin: 0 0 12px;
+    text-wrap: balance;
+  }
+  h1 span { color: var(--body); }
+  .intro {
+    font-size: 1.1rem;
+    color: var(--soft);
+    max-width: 60ch;
+    margin: 0;
+  }
+  .filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 28px;
+  }
+  .filters button {
+    font: 600 1rem "Nunito", sans-serif;
+    padding: 10px 18px;
+    border-radius: 999px;
+    border: 2px solid var(--line);
+    background: var(--card);
+    color: var(--ink);
+    cursor: pointer;
+  }
+  .filters button[aria-pressed="true"] {
+    background: var(--ink);
+    border-color: var(--ink);
+    color: #fff;
+  }
+  .filters button:focus-visible, .card:focus-visible {
+    outline: 3px solid var(--numbers);
+    outline-offset: 3px;
+  }
+  main {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 12px 24px 64px;
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 20px;
+  }
+  .card {
+    --c: var(--body);
+    display: flex;
+    flex-direction: column;
+    background: var(--card);
+    border: 2px solid var(--line);
+    border-radius: 20px;
+    text-decoration: none;
+    color: inherit;
+    overflow: hidden;
+    transition: transform .15s ease, box-shadow .15s ease;
+  }
+  .card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 24px rgba(60, 40, 10, .10);
+  }
+  .card .pic {
+    display: grid;
+    place-items: center;
+    height: 130px;
+    font-size: 64px;
+    background: color-mix(in srgb, var(--c) 18%, white);
+    border-bottom: 2px solid color-mix(in srgb, var(--c) 35%, white);
+  }
+  .card .txt { padding: 16px 18px 20px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
+  .card h2 {
+    font-family: "Fredoka", sans-serif;
+    font-weight: 600;
+    font-size: 1.35rem;
+    margin: 0;
+  }
+  .card p { margin: 0; color: var(--soft); font-size: .95rem; }
+  .tag {
+    align-self: flex-start;
+    margin-top: auto;
+    padding-top: 10px;
+    font-size: .8rem;
+    font-weight: 700;
+    letter-spacing: .03em;
+    text-transform: uppercase;
+    color: color-mix(in srgb, var(--c) 75%, black);
+  }
+  .card[data-cat="body"]    { --c: var(--body); }
+  .card[data-cat="numbers"] { --c: var(--numbers); }
+  .card[data-cat="words"]   { --c: var(--words); }
+  .card[data-cat="nature"]  { --c: var(--nature); }
+  footer {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 24px 40px;
+    color: var(--soft);
+    font-size: .9rem;
+  }
+</style>
+</head>
+<body>
+<header>
+  <h1>Juegos interactivos <span>de Laura</span></h1>
+  <p class="intro">Juegos en inglés para Infantil y Primaria, pensados para la pizarra digital. Pulsa un juego para abrirlo. Puedes usarlos en clase libremente.</p>
+  <div class="filters" role="group" aria-label="Filtrar por tema" id="filters"></div>
+</header>
+
+<main>
+  <div class="grid" id="grid"></div>
+</main>
+
+<footer>
+  Hecho con cariño por una profe de primaria.
+</footer>
+
+<script>
+  // Para añadir un juego nuevo: pon el archivo en la carpeta "juegos"
+  // y añade una línea aquí abajo.
+  const TEMAS = {
+    body:    "Mi cuerpo y los sentidos",
+    numbers: "Números y colores",
+    words:   "Vocabulario",
+    nature:  "Animales y naturaleza",
+  };
+
+  const JUEGOS = [
+    { titulo: "My Body Games",   archivo: "juegos/my-body.html",        tema: "body",    icono: "🧍", texto: "Head, trunk and limbs: las partes del cuerpo." },
+    { titulo: "Inside My Body",  archivo: "juegos/inside-my-body.html", tema: "body",    icono: "🦴", texto: "Bones, muscles and skin: lo que hay dentro." },
+    { titulo: "My Five Senses",  archivo: "juegos/my-five-senses.html", tema: "body",    icono: "👀", texto: "See, hear, smell, taste and touch." },
+    { titulo: "Count and Tap!",  archivo: "juegos/count-and-tap.html",  tema: "numbers", icono: "🔢", texto: "Cuenta los dibujos y toca el número correcto." },
+    { titulo: "Colour Hunt",     archivo: "juegos/colour-hunt.html",    tema: "numbers", icono: "🎨", texto: "Find something blue! Busca los colores." },
+    { titulo: "In, On, Under!",  archivo: "juegos/in-on-under.html",    tema: "words",   icono: "📦", texto: "Preposiciones de lugar con turnos para la clase." },
+    { titulo: "Dino World!",     archivo: "juegos/dino-world.html",     tema: "nature",  icono: "🦕", texto: "Conoce a los dinosaurios: qué comen y cómo nacen." },
+  ];
+
+  const grid = document.getElementById("grid");
+  const filters = document.getElementById("filters");
+
+  function pintar(tema) {
+    grid.innerHTML = "";
+    JUEGOS.filter(j => !tema || j.tema === tema).forEach(j => {
+      const a = document.createElement("a");
+      a.className = "card";
+      a.href = j.archivo;
+      a.dataset.cat = j.tema;
+      a.innerHTML = `
+        <div class="pic" aria-hidden="true">${j.icono}</div>
+        <div class="txt">
+          <h2></h2>
+          <p></p>
+          <span class="tag">${TEMAS[j.tema]}</span>
+        </div>`;
+      a.querySelector("h2").textContent = j.titulo;
+      a.querySelector("p").textContent = j.texto;
+      grid.appendChild(a);
+    });
+  }
+
+  const usados = [...new Set(JUEGOS.map(j => j.tema))];
+  [["", "Todos"], ...usados.map(t => [t, TEMAS[t]])].forEach(([valor, nombre], i) => {
+    const b = document.createElement("button");
+    b.textContent = nombre;
+    b.setAttribute("aria-pressed", i === 0 ? "true" : "false");
+    b.onclick = () => {
+      filters.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", "false"));
+      b.setAttribute("aria-pressed", "true");
+      pintar(valor);
+    };
+    filters.appendChild(b);
+  });
+
+  pintar("");
+</script>
+</body>
+</html>
