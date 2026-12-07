@@ -4,306 +4,513 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Juegos interactivos de Laura</title>
-<meta name="description" content="Juegos interactivos para Infantil y Primaria, pensados para la pizarra digital.">
+<meta name="description" content="Juegos interactivos para la pizarra digital, para Infantil y Primaria, en inglés y en español. Gratis y sin registro.">
+<meta name="theme-color" content="#FFD43B">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Juegos interactivos de Laura">
+<meta property="og:description" content="Juegos para la pizarra digital, para Infantil y Primaria. Gratis y sin registro.">
+<meta property="og:url" content="https://teacher-laura.github.io/">
+<meta property="og:image" content="https://teacher-laura.github.io/img/compartir.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito:wght@400;600;700;800&family=Playpen+Sans:wght@500&display=swap" rel="stylesheet">
 <style>
-  :root {
-    --paper: #fffaf1;
-    --ink: #2b2a33;
-    --soft: #6b6878;
-    --line: #ece3d3;
-    --card: #ffffff;
-    --accent: #ff8a5b;
-    --focus: #3a9bd1;
-  }
-  * { box-sizing: border-box; }
-  [hidden] { display: none !important; }
-  body {
-    margin: 0;
-    font-family: "Nunito", system-ui, sans-serif;
-    color: var(--ink);
-    background:
-      radial-gradient(circle at 1px 1px, #efe4cf 1px, transparent 0) 0 0 / 22px 22px,
-      var(--paper);
-    min-height: 100vh;
-    display: flex;
-    flex-direction: column;
-  }
-  a { color: inherit; }
-  .wrap { width: 100%; max-width: 1100px; margin: 0 auto; padding: 0 24px; }
-  h1, h2, h3 { font-family: "Fredoka", sans-serif; font-weight: 600; margin: 0; }
-  :focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+/* VOICE   everyday: a teacher's resource site, cheerful but calm
+   IDEA    the classroom: a yellow wall with the interactive whiteboard, and one coloured school folder per subject
+   PICTURE the whiteboard showing the real games in turn; folders with the games' sheets peeking out
+   COLOUR  yellow wall #FFD43B, white ground, ink #1D2230; folders red, green and blue by subject
+   TYPE    Fredoka for titles, Nunito for text, Playpen Sans for the one handwritten note
+   LAYOUT  laptop: title and search left, whiteboard right, all folders in one row below;
+           phone: title, whiteboard, search, then the folders one under another */
+:root{color-scheme:light;--wall:#FFD43B;--ink:#1D2230;--muted:#5A6072;--muted-wall:#4A4F5E;--line:#E6E8EE;--soft:#F3F4F7;--frame:#262B38;--red:#CF4128;--green:#1E8449;--blue:#2A66C8}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;min-height:100vh;display:flex;flex-direction:column;background:#fff;color:var(--ink);font:17px/1.55 "Nunito",system-ui,sans-serif;overflow-x:clip}
+img{max-width:100%}
+a{color:inherit}
+h1,h2,h3{margin:0;font-family:"Fredoka",system-ui,sans-serif;font-weight:600}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+svg{flex:none}
+.wrap{width:100%;max-width:1240px;margin-inline:auto;padding-inline:clamp(16px,4vw,40px)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 
-  /* ---------- cabecera ---------- */
-  header { padding: 48px 0 8px; }
-  .home-link { text-decoration: none; }
-  h1 { font-size: clamp(2rem, 5vw, 3.1rem); line-height: 1.1; text-wrap: balance; }
-  h1 span { color: var(--accent); }
-  .intro { font-size: 1.1rem; color: var(--soft); max-width: 60ch; margin: 12px 0 0; }
-  .search {
-    margin-top: 24px;
-    width: min(100%, 460px);
-    font: 600 1.05rem "Nunito", sans-serif;
-    padding: 14px 18px 14px 46px;
-    border-radius: 999px;
-    border: 2px solid var(--line);
-    background: var(--card) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' fill='none' stroke='%236b6878' stroke-width='2.5' stroke-linecap='round'%3E%3Ccircle cx='8.5' cy='8.5' r='6'/%3E%3Cpath d='m13 13 5 5'/%3E%3C/svg%3E") no-repeat 18px center;
-    color: var(--ink);
-  }
-  .search:focus { border-color: var(--focus); outline: none; }
+/* ---------- the yellow wall, with a scalloped border like a class noticeboard ---------- */
+.wall{position:relative;z-index:1;background:var(--wall)}
+.wall::after{content:"";position:absolute;left:0;right:0;top:100%;height:14px;background:radial-gradient(circle at 50% 0,var(--wall) 13px,transparent 13.5px) 0 0/28px 14px repeat-x}
+.foot::after{top:auto;bottom:100%;background:radial-gradient(circle at 50% 100%,var(--wall) 13px,transparent 13.5px) 0 0/28px 14px repeat-x}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:14px}
+.brand{display:inline-flex;align-items:center;gap:10px;font:600 1.3rem/1 "Fredoka",sans-serif;text-decoration:none;white-space:nowrap}
+.brand svg{width:42px;height:42px}
+.pill{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border:0;border-radius:999px;background:rgba(255,255,255,.6);color:var(--ink);font:800 .98rem "Nunito",sans-serif;text-decoration:none;cursor:pointer;transition:background .2s}
+.pill:hover{background:#fff}
+.pill svg{width:20px;height:20px}
 
-  main { flex: 1; padding: 8px 0 64px; }
+/* ---------- home: title, search and the whiteboard ---------- */
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:". board" "title board" "search board" ". board";grid-template-rows:1fr auto auto 1fr;column-gap:clamp(32px,5vw,72px);padding-block:24px 36px}
+.hero-title{grid-area:title}
+.hero h1{font-size:clamp(2.1rem,3.9vw,3.1rem);line-height:1.05;letter-spacing:-.02em;text-wrap:balance}
+.lead{margin:14px 0 0;max-width:36ch;color:var(--muted-wall);font-size:1.15rem}
+.search{grid-area:search;position:relative;display:block;max-width:440px;margin-top:26px}
+.search svg{position:absolute;left:20px;top:50%;width:22px;height:22px;transform:translateY(-50%);pointer-events:none}
+.search input{width:100%;padding:15px 20px 15px 54px;border:2px solid var(--ink);border-radius:999px;background:#fff;box-shadow:0 4px 0 var(--ink);color:var(--ink);font:700 1.05rem "Nunito",sans-serif;outline:none;-webkit-appearance:none;appearance:none}
+.search input::placeholder{color:#767B8A}
+.search input:focus{box-shadow:0 4px 0 var(--ink),0 0 0 5px rgba(255,255,255,.85)}
+.board{grid-area:board;align-self:center;margin:0}
+.board-frame{position:relative;padding:clamp(9px,1.3vw,15px);border-radius:20px;background:var(--frame);box-shadow:0 5px 0 rgba(29,34,48,.22)}
+.board-screen{position:relative;display:block;aspect-ratio:16/9;overflow:hidden;border-radius:8px;background:#fff}
+.board-screen img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .8s ease}
+.board-screen img.on{opacity:1}
+.board-screen::after{content:"";position:absolute;inset:0;background:rgba(29,34,48,0);transition:background .25s}
+.board-screen:hover::after,.board-screen:focus-visible::after{background:rgba(29,34,48,.18)}
+.board-play{position:absolute;z-index:1;left:50%;top:50%;display:grid;place-items:center;width:84px;height:84px;margin:-42px 0 0 -42px;border-radius:50%;background:#fff;color:var(--ink);box-shadow:0 4px 0 rgba(0,0,0,.25);opacity:0;transform:scale(.8);transition:opacity .25s,transform .25s}
+.board-play svg{width:36px;height:36px;margin-left:5px}
+.board-screen:hover .board-play,.board-screen:focus-visible .board-play{opacity:1;transform:scale(1)}
+.postit{position:absolute;z-index:2;right:-24px;top:-28px;max-width:11em;padding:10px 14px 12px;background:#FFD1DC;font:500 1rem/1.2 "Playpen Sans","Comic Sans MS",cursive;transform:rotate(5deg);box-shadow:0 3px 0 rgba(29,34,48,.14);pointer-events:none}
+.board-tray{position:relative;height:13px;margin:0 9%;border-radius:0 0 10px 10px;background:#C5CAD4;box-shadow:inset 0 -3px 0 rgba(0,0,0,.1)}
+.board-tray i{position:absolute;top:2px;left:10%;width:40px;height:8px;border-radius:4px;background:var(--red)}
+.board-tray i:nth-child(2){left:calc(10% + 48px);background:var(--green)}
+.board-tray i:nth-child(3){left:calc(10% + 96px);background:var(--blue)}
+.board-cap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 16px;margin-top:10px}
+.cap-text strong{display:block;font:600 1.25rem/1.2 "Fredoka",sans-serif}
+.cap-text span{color:var(--muted-wall);font-size:.95rem;font-weight:700}
+.dots{display:flex}
+.dots button{display:grid;place-items:center;width:26px;height:32px;padding:0;border:0;background:none;cursor:pointer}
+.dots button::before{content:"";width:10px;height:10px;border-radius:5px;background:rgba(29,34,48,.28);transition:width .3s,background .3s}
+.dots button[aria-current="true"]::before{width:24px;background:var(--ink)}
 
-  /* ---------- bloques de la portada ---------- */
-  .block { margin-top: 40px; }
-  .block > h2 { font-size: 1.9rem; display: flex; align-items: center; gap: 12px; }
-  .block > h2::after { content: ""; flex: 1; height: 2px; background: var(--line); }
-  .course { margin-top: 18px; }
-  .course h3 { font-size: 1.2rem; color: var(--soft); font-weight: 500; margin-bottom: 12px; }
-  .block > .doors { margin-top: 18px; }
+/* ---------- main area ---------- */
+main{flex:1;padding:34px 0 88px}
+.fade{animation:fade .35s ease backwards}
+@keyframes fade{from{opacity:0;transform:translateY(10px)}}
+.block+.block{margin-top:52px}
+.block-title{margin-bottom:18px;font-size:1.6rem}
 
-  .doors { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 18px; }
-  .door {
-    --c: var(--accent);
-    display: flex; align-items: center; gap: 16px;
-    padding: 20px;
-    border-radius: 22px;
-    text-decoration: none;
-    background: color-mix(in srgb, var(--c) 14%, white);
-    border: 2px solid color-mix(in srgb, var(--c) 40%, white);
-    transition: transform .15s ease, box-shadow .15s ease;
-  }
-  .door:hover { transform: translateY(-3px); box-shadow: 0 10px 24px rgba(60, 40, 10, .10); }
-  .door .ico {
-    flex: none; display: grid; place-items: center;
-    width: 64px; height: 64px; font-size: 36px;
-    border-radius: 18px; background: #fff;
-  }
-  .door strong { display: block; font: 600 1.3rem "Fredoka", sans-serif; }
-  .door small { display: block; margin-top: 2px; color: color-mix(in srgb, var(--c) 70%, black); font-weight: 700; font-size: .9rem; }
-  .door.empty { opacity: .65; }
+/* ---------- folders, one per subject ---------- */
+.groups{display:flex;flex-wrap:wrap;gap:30px 28px}
+.group{flex:var(--n) 1 calc(var(--n) * 230px + (var(--n) - 1) * 20px)}
+.group-name{display:flex;align-items:center;gap:14px;margin-bottom:12px;font-size:1.4rem}
+.group-name::after{content:"";flex:1;height:3px;border-radius:2px;background:var(--line)}
+.folders{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:20px}
+.folder{--dark:color-mix(in srgb,var(--c) 74%,#000);position:relative;display:block;height:206px;container-type:inline-size;color:#fff;text-decoration:none;isolation:isolate;transition:transform .25s ease}
+.folder:hover{transform:translateY(-4px)}
+.folder-back,.cover-back{position:absolute;inset:24px 0 0;border-radius:6px 18px 18px 18px;background:var(--dark)}
+.folder-back::before{content:"";position:absolute;left:0;bottom:100%;width:min(46%,150px);height:22px;border-radius:12px 12px 0 0;background:inherit}
+.sheet{position:absolute;bottom:calc(54% - 30px);right:calc(18px + var(--i) * 48px);right:calc(16px + var(--i) * clamp(40px,15cqw,175px));width:140px;width:clamp(130px,34cqw,164px);aspect-ratio:16/9;border:3px solid #fff;border-radius:7px;background:#fff center/cover no-repeat;box-shadow:0 2px 0 rgba(0,0,0,.2);transform:rotate(var(--r));transition:transform .4s cubic-bezier(.3,1.5,.5,1) calc(var(--i) * 40ms);animation:rise .8s cubic-bezier(.3,1.3,.5,1) calc(200ms + var(--i) * 110ms) backwards}
+.sheet.blank{background:repeating-linear-gradient(180deg,#fff 0 10px,#DCE3EF 10px 11px)}
+.folder:hover .sheet,.folder:focus-visible .sheet{transform:translateY(-14px) rotate(calc(var(--r) * 1.5))}
+@keyframes rise{from{transform:translateY(46px) rotate(0deg)}}
+.folder-front{position:absolute;left:0;right:0;bottom:0;display:flex;align-items:flex-end;gap:14px;height:54%;padding:16px 18px;border-radius:14px 14px 18px 18px;background:var(--c);box-shadow:inset 0 3px 0 rgba(255,255,255,.25)}
+.ico{display:grid;flex:none;place-items:center;width:52px;height:52px;border-radius:50%;background:#fff;color:var(--c)}
+.ico svg{width:34px;height:34px}
+.folder-label{flex:1}
+.folder-label strong{display:block;font:600 1.4rem/1.1 "Fredoka",sans-serif}
+.folder-label small{display:block;margin-top:4px;font-size:.95rem;font-weight:700}
+.go{display:grid;flex:none;place-items:center;width:42px;height:42px;border-radius:50%;background:rgba(255,255,255,.2);transition:background .2s,transform .2s}
+.go svg{width:22px;height:22px}
+.folder:hover .go{background:rgba(255,255,255,.32);transform:translateX(3px)}
+@container (max-width:320px){.go{display:none}}
 
-  /* ---------- página de una sección ---------- */
-  .back {
-    display: inline-flex; align-items: center; gap: 6px;
-    margin-top: 28px;
-    font-weight: 700; text-decoration: none; color: var(--soft);
-  }
-  .back:hover { color: var(--ink); }
-  .sec-head { display: flex; align-items: center; gap: 18px; margin-top: 18px; }
-  .sec-head .ico {
-    flex: none; display: grid; place-items: center;
-    width: 76px; height: 76px; font-size: 44px; border-radius: 22px;
-    background: color-mix(in srgb, var(--c) 18%, white);
-  }
-  .sec-head .where { color: var(--soft); font-weight: 700; }
-  .sec-head h2 { font-size: clamp(1.8rem, 4vw, 2.5rem); }
-  .unit { margin-top: 36px; }
-  .unit h3 { font-size: 1.35rem; margin-bottom: 14px; }
-  .soon {
-    margin-top: 36px; padding: 28px; border-radius: 22px;
-    border: 2px dashed var(--line); color: var(--soft); font-size: 1.1rem; text-align: center;
-  }
+/* ---------- a subject: the open folder ---------- */
+.back-link{display:inline-flex;align-items:center;gap:8px;min-height:44px;color:var(--ink);font-weight:800;text-decoration:none}
+.back-link:hover{text-decoration:underline}
+.back-link svg{width:20px;height:20px}
+.sec-head{padding-bottom:40px}
+.cover{--dark:color-mix(in srgb,var(--c) 74%,#000);position:relative;margin-top:4px;padding-top:86px;container-type:inline-size}
+.cover-back{inset:40px 0 0;border-radius:6px 26px 26px 26px}
+.cover-tab{position:absolute;left:0;bottom:100%;display:flex;align-items:center;height:34px;padding:0 20px;border-radius:14px 14px 0 0;background:var(--dark);color:#fff;font-weight:800;font-size:.98rem;white-space:nowrap}
+.cover .sheet{top:14px;bottom:auto;right:calc(28px + var(--i) * 70px);right:calc(28px + var(--i) * clamp(52px,17cqw,200px));width:clamp(130px,22cqw,236px)}
+.cover-front{position:relative;z-index:1;display:flex;align-items:center;gap:22px;padding:clamp(22px,3.5vw,36px) clamp(20px,4vw,44px);border-radius:18px 18px 26px 26px;background:var(--c);color:#fff;box-shadow:inset 0 3px 0 rgba(255,255,255,.25)}
+.cover-front .ico{width:clamp(64px,9vw,96px);height:clamp(64px,9vw,96px)}
+.cover-front .ico svg{width:62%;height:62%}
+.cover h1{font-size:clamp(2.1rem,5vw,3.6rem);line-height:1.05;letter-spacing:-.02em}
+.cover p{margin:6px 0 0;font-size:1.1rem;font-weight:700}
+.unit-title{display:flex;align-items:baseline;gap:12px;margin-bottom:18px;font-size:1.6rem}
+.unit-title span{color:var(--muted);font:800 .95rem "Nunito",sans-serif}
 
-  /* ---------- tarjetas de juego ---------- */
-  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 20px; }
-  .card {
-    --c: var(--accent);
-    display: flex; flex-direction: column;
-    background: var(--card);
-    border: 2px solid var(--line);
-    border-radius: 20px;
-    text-decoration: none;
-    overflow: hidden;
-    transition: transform .15s ease, box-shadow .15s ease;
-  }
-  .card:hover { transform: translateY(-4px); box-shadow: 0 10px 24px rgba(60, 40, 10, .10); }
-  .card .pic {
-    display: grid; place-items: center; height: 120px; font-size: 60px;
-    background: color-mix(in srgb, var(--c) 16%, white);
-    border-bottom: 2px solid color-mix(in srgb, var(--c) 32%, white);
-  }
-  .card .txt { padding: 16px 18px 18px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
-  .card h4 { font: 600 1.3rem "Fredoka", sans-serif; margin: 0; }
-  .card p { margin: 0; color: var(--soft); font-size: .95rem; }
-  .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: auto; padding-top: 10px; }
-  .tag {
-    font-size: .78rem; font-weight: 700;
-    padding: 3px 10px; border-radius: 999px;
-    background: #f5efe4; color: var(--soft);
-  }
-  .tag.where { background: color-mix(in srgb, var(--c) 16%, white); color: color-mix(in srgb, var(--c) 70%, black); }
+/* ---------- game cards ---------- */
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:28px}
+.card{display:flex;flex-direction:column;overflow:hidden;border:2px solid var(--line);border-radius:20px;background:#fff;color:var(--ink);text-decoration:none;transition:transform .25s ease,border-color .25s ease}
+.card:hover{transform:translateY(-5px);border-color:var(--c)}
+.shot{position:relative;display:block;aspect-ratio:16/9;overflow:hidden;border-bottom:2px solid var(--line);background:color-mix(in srgb,var(--c) 12%,#fff)}
+.shot img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .5s ease}
+.card:hover .shot img{transform:scale(1.04)}
+.play{position:absolute;right:12px;bottom:12px;display:grid;place-items:center;width:50px;height:50px;border-radius:50%;background:var(--c);color:#fff;box-shadow:0 3px 0 rgba(0,0,0,.22);transition:transform .25s ease}
+.play svg{width:22px;height:22px;margin-left:3px}
+.card:hover .play{transform:scale(1.12)}
+.sticker{position:absolute;left:12px;top:12px;padding:3px 12px 4px;border-radius:999px;background:var(--wall);font:600 1rem "Fredoka",sans-serif;transform:rotate(-5deg);box-shadow:0 2px 0 rgba(0,0,0,.15)}
+.card-body{display:flex;flex:1;flex-direction:column;gap:6px;padding:16px 20px 20px}
+.card-title{font-size:1.35rem;line-height:1.15}
+.card-text{color:var(--muted);font-size:1rem}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:12px}
+.tag{display:inline-flex;align-items:center;gap:6px;padding:4px 11px;border-radius:999px;background:var(--soft);color:#454B5B;font-size:.82rem;font-weight:800}
+.tag svg{width:15px;height:15px}
+.tag.where{background:color-mix(in srgb,var(--c) 13%,#fff);color:color-mix(in srgb,var(--c) 72%,#000)}
+.soon{display:flex;align-items:center;gap:22px;padding:28px;border:3px dashed var(--line);border-radius:22px;color:var(--muted);font-size:1.1rem}
+.soon .ico{width:72px;height:72px;background:var(--soft)}
+.soon .ico svg{width:46px;height:46px}
+.soon p{margin:0}
+.soon strong{color:var(--ink)}
+.empty-search{margin:0;color:var(--muted);font-size:1.15rem}
 
-  .results-title { margin: 36px 0 16px; font-size: 1.4rem; }
-  .none { color: var(--soft); font-size: 1.1rem; }
+/* ---------- how to use them ---------- */
+.howto-head{padding-bottom:44px}
+.howto-head h1{margin-top:6px;font-size:clamp(2.1rem,5vw,3.4rem);line-height:1.05;letter-spacing:-.02em}
+.howto-head .lead{max-width:none}
+.tips{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+.tip{display:flex;align-items:flex-start;gap:18px;padding:22px 24px;border:2px solid var(--line);border-radius:20px}
+.tip .ico{background:var(--k);color:#fff}
+.tip .ico svg{width:28px;height:28px}
+.tip h2{margin-bottom:4px;font-size:1.25rem}
+.tip p{margin:0;color:var(--muted)}
 
-  /* ---------- cómo usarlos ---------- */
-  .howto { max-width: 680px; margin-top: 18px; font-size: 1.08rem; line-height: 1.6; }
-  .howto h2 { font-size: clamp(1.8rem, 4vw, 2.4rem); margin-bottom: 10px; }
-  .howto ul { padding-left: 1.2em; }
-  .howto li { margin: 10px 0; }
+/* ---------- footer ---------- */
+.foot{padding-block:34px 40px}
+.foot-in{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 28px}
+.foot p{margin:0;color:var(--muted-wall);font-weight:700}
+.foot-links{display:flex;flex-wrap:wrap;gap:10px}
 
-  footer { padding: 24px 0 40px; color: var(--soft); font-size: .95rem; }
-  footer .wrap { display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: space-between; }
-  footer a { font-weight: 700; }
+@media (min-width:561px){.short{display:none}}
+@media (max-width:820px){
+  .hero{grid-template-columns:minmax(0,1fr);grid-template-areas:"title" "board" "search";grid-template-rows:auto;row-gap:24px;padding-top:12px}
+  .board{margin-top:14px}
+  .search{max-width:none;margin-top:0}
+  .group{flex-basis:100%}
+  .folders{grid-template-columns:minmax(0,1fr)}
+  .folder{height:186px}
+  .tips{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:560px){
+  body{font-size:16px}
+  .long{display:none}
+  .board{margin-top:30px}
+  .postit{right:-4px;top:-32px;padding:7px 11px 8px;font-size:.82rem}
+  .cover{padding-top:76px}
+  .cover-front{flex-direction:column;align-items:flex-start;gap:14px}
+  .soon{flex-direction:column;text-align:center}
+  .tip{padding:18px}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="logo" viewBox="0 0 48 48">
+    <rect x="3" y="5" width="42" height="31" rx="7" fill="#1D2230"/>
+    <rect x="7.5" y="9.5" width="33" height="22" rx="3" fill="#fff"/>
+    <path d="M20.5 15.2 30.5 20.5 20.5 25.8Z" fill="#CF4128" stroke="#CF4128" stroke-width="2.2" stroke-linejoin="round"/>
+    <circle cx="12.5" cy="26.5" r="2.2" fill="#1E8449"/>
+    <circle cx="35.5" cy="14.5" r="2.2" fill="#2A66C8"/>
+    <rect x="12" y="38.5" width="24" height="4.5" rx="2.25" fill="#1D2230"/>
+  </symbol>
+  <symbol id="d-ingles" viewBox="0 0 48 48">
+    <path fill="currentColor" d="M11 8h26a8 8 0 0 1 8 8v12a8 8 0 0 1-8 8H23l-9 7.5V36h-3a8 8 0 0 1-8-8V16a8 8 0 0 1 8-8z"/>
+    <text x="24" y="27.6" text-anchor="middle" font-family="Fredoka, sans-serif" font-weight="600" font-size="14.5" fill="#fff">Hi!</text>
+  </symbol>
+  <symbol id="d-ciencias" viewBox="0 0 48 48">
+    <path d="M24 43V23" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>
+    <path fill="currentColor" d="M23.5 27C13 27.5 6.5 21 6.5 11.5 17 11 23.5 16.5 23.5 27z"/>
+    <path fill="currentColor" d="M24.5 22.5c.5-9.5 7-15.5 17-15.5 0 9.5-6.5 15.5-17 15.5z"/>
+    <path d="M10.5 14.5c5 2.5 9 6 11.5 10.5M38 10.5c-4.5 1.5-8.5 5-11.5 9.5" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/>
+    <path d="M13 43h22" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="d-sociales" viewBox="0 0 48 48">
+    <circle cx="23" cy="20" r="14" fill="currentColor"/>
+    <ellipse cx="23" cy="20" rx="6" ry="14" fill="none" stroke="#fff" stroke-width="2"/>
+    <path d="M9 20h28M11.5 12.5h23M11.5 27.5h23" fill="none" stroke="#fff" stroke-width="2"/>
+    <path d="M37.5 8.5A18 18 0 0 1 24 38.5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+    <path d="M24 38.5v4M16 43h16" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></g></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-back" viewBox="0 0 24 24"><path d="M19 12H6M11 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.2v13.6L19 12z" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+  <symbol id="i-gear" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round"><circle cx="12" cy="12" r="6" stroke-width="2.2"/><circle cx="12" cy="12" r="2.1" stroke-width="2"/><path d="M12 2.8v2.6M12 18.6v2.6M2.8 12h2.6M18.6 12h2.6M5.5 5.5l1.8 1.8M16.7 16.7l1.8 1.8M5.5 18.5l1.8-1.8M16.7 7.3l1.8-1.8" stroke-width="2.6"/></g></symbol>
+  <symbol id="i-list" viewBox="0 0 24 24"><path d="M9.5 6.5H20M9.5 12H20M9.5 17.5H20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><g fill="currentColor"><circle cx="5" cy="6.5" r="1.6"/><circle cx="5" cy="12" r="1.6"/><circle cx="5" cy="17.5" r="1.6"/></g></symbol>
+  <symbol id="i-sound" viewBox="0 0 24 24"><path d="M4 9.2h3.6L12.5 5v14l-4.9-4.2H4z" fill="currentColor" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M16 9a4.2 4.2 0 0 1 0 6M18.8 6.4a8 8 0 0 1 0 11.2" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
+  <symbol id="i-full" viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-share" viewBox="0 0 24 24"><path d="M12 14.5V3.8M7.6 8.2 12 3.8l4.4 4.4M5 12.5v7h14v-7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M9.6 9.4a2.5 2.5 0 1 1 3.4 2.3c-.7.3-1 .8-1 1.5v.6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><circle cx="12" cy="17" r="1.3" fill="currentColor"/></symbol>
+  <symbol id="i-board" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></g></symbol>
+</svg>
 
-<header>
-  <div class="wrap">
-    <a class="home-link" href="#"><h1>Juegos interactivos <span>de Laura</span></h1></a>
-    <p class="intro">Juegos para Infantil y Primaria, pensados para la pizarra digital. Elige tu curso y abre un juego. Puedes usarlos en clase libremente.</p>
-    <input class="search" id="search" type="search" placeholder="Buscar un juego o un tema…" aria-label="Buscar un juego o un tema">
+<header class="wall">
+  <div class="wrap bar">
+    <a class="brand" href="#"><svg aria-hidden="true"><use href="#logo"/></svg>Teacher Laura</a>
+    <a class="pill" href="#como-usar"><svg aria-hidden="true"><use href="#i-help"/></svg><span class="long">Cómo usar los juegos</span><span class="short">Ayuda</span></a>
   </div>
+  <div id="wallContent"></div>
 </header>
 
-<main>
-  <div class="wrap" id="view"></div>
-</main>
+<main id="view"><noscript><p class="wrap">Esta web necesita JavaScript para mostrar los juegos.</p></noscript></main>
 
-<footer>
-  <div class="wrap">
-    <span>Hecho con cariño por una profe de Infantil y Primaria.</span>
-    <a href="#como-usar">Cómo usar los juegos</a>
+<footer class="wall foot">
+  <div class="wrap foot-in">
+    <a class="brand" href="#"><svg aria-hidden="true"><use href="#logo"/></svg>Teacher Laura</a>
+    <p>Hecho con cariño por una profe de Infantil y Primaria.</p>
+    <div class="foot-links">
+      <a class="pill" href="#como-usar">Cómo usar los juegos</a>
+      <button class="pill" id="share" type="button"><svg aria-hidden="true"><use href="#i-share"/></svg><span>Compartir la web</span></button>
+    </div>
   </div>
 </footer>
 
 <script src="datos.js"></script>
 <script>
+{
   const PRIMERA_SUBIDA = "2026-12-07";
   const DIAS_NOVEDAD = 60;
-  const EXTRAS = { profe: "Panel del profe", lista: "Lista de clase", voz: "🔊 Con voz" };
-
+  const EXTRAS = { profe: ["i-gear", "Panel del profe"], lista: ["i-list", "Lista de clase"], voz: ["i-sound", "Con voz"] };
+  const GIROS = [5, -3, -9];
+  const AYUDA = [
+    ["i-board", "var(--red)", "En la pizarra digital", "Abre esta web en el navegador de la pizarra (Chrome, Edge o Safari). No hay que instalar nada ni crear una cuenta."],
+    ["i-full", "var(--green)", "A pantalla completa", "Pulsa el botón de pantalla completa del juego para que ocupe toda la pizarra."],
+    ["i-gear", "var(--blue)", "Opciones del profe", "En los juegos con «Panel del profe», el botón PROFE (o TEACHER) abre sus opciones, por ejemplo el número de niños o la voz."],
+    ["i-list", "var(--red)", "Turnos con la lista de clase", "Escribe los nombres de tus alumnos y el juego dirá a quién le toca. La lista se guarda solo en el ordenador donde la escribes."],
+    ["i-sound", "var(--green)", "Con voz", "Los juegos con «Con voz» dicen las palabras en inglés en voz alta. Conecta los altavoces de la pizarra."],
+    ["i-back", "var(--blue)", "Volver a las carpetas", "Usa la flecha de atrás del navegador. Si estás a pantalla completa, sal antes con la tecla Esc."],
+  ];
+  const BASE = "Juegos interactivos de Laura";
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const wallContent = document.getElementById("wallContent");
   const view = document.getElementById("view");
-  const search = document.getElementById("search");
+  let pizarra = null;
+
+  const esc = t => String(t).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+  const icon = id => `<svg aria-hidden="true"><use href="#${id}"/></svg>`;
   const seccion = id => SECCIONES.find(s => s.id === id);
   const juegosDe = id => JUEGOS.filter(j => j.seccion === id);
+  const captura = j => "img/juegos/" + j.archivo.replace(/^.*\//, "").replace(/\.html$/, "") + ".jpg";
+  const donde = s => s.curso || s.etapa;
+  const cuantos = n => n + (n === 1 ? " juego" : " juegos");
+  const idioma = s => s.idioma === "ES" ? "en español" : "en inglés";
+  const norm = t => String(t).toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "");
 
-  // Crea un elemento: h("a", {class: "x", href: "#"}, hijo1, "texto", ...)
-  function h(tag, attrs, ...kids) {
-    const el = document.createElement(tag);
-    for (const [k, v] of Object.entries(attrs || {})) {
-      if (k === "style") el.style.cssText = v; else el.setAttribute(k, v);
-    }
-    for (const k of kids.flat()) if (k != null && k !== false) el.append(k);
-    return el;
+  // The game sheets that peek out of a folder (blank sheets when it is still empty).
+  function hojas(s) {
+    const js = juegosDe(s.id).slice(0, 3);
+    return (js.length ? js : [null, null]).map((j, i) =>
+      `<span class="sheet${j ? "" : " blank"}" style="--i:${i};--r:${GIROS[i]}deg${j ? `;background-image:url('${esc(captura(j))}')` : ""}"></span>`
+    ).reverse().join("");
   }
 
-  const nombreSeccion = s => (s.curso ? s.curso.replace(" de Primaria", "") + " · " : "Infantil · ") + s.asignatura;
-
-  function tarjeta(j, mostrarDonde) {
-    const s = seccion(j.seccion);
-    return h("a", { class: "card", href: j.archivo, style: `--c:${s.color}` },
-      h("div", { class: "pic", "aria-hidden": "true" }, j.icono),
-      h("div", { class: "txt" },
-        h("h4", {}, j.titulo),
-        h("p", {}, j.texto),
-        h("div", { class: "tags" },
-          mostrarDonde && h("span", { class: "tag where" }, nombreSeccion(s)),
-          (j.extras || []).map(e => h("span", { class: "tag" }, EXTRAS[e] || e)))));
-  }
-
-  function puerta(s) {
+  function carpeta(s) {
     const n = juegosDe(s.id).length;
-    return h("a", { class: "door" + (n ? "" : " empty"), href: "#" + s.id, style: `--c:${s.color}` },
-      h("span", { class: "ico", "aria-hidden": "true" }, s.icono),
-      h("span", {},
-        h("strong", {}, s.asignatura),
-        h("small", {}, n ? `${n} ${n === 1 ? "juego" : "juegos"}${s.idioma === "ES" ? " · en español" : ""}` : "Próximamente")));
+    return `<a class="folder" href="#${esc(s.id)}" style="--c:${esc(s.color)}">
+      <span class="folder-back"></span>
+      <span aria-hidden="true">${hojas(s)}</span>
+      <span class="folder-front">
+        <span class="ico">${icon("d-" + esc(s.dibujo))}</span>
+        <span class="folder-label"><strong>${esc(s.asignatura)}</strong><small>${n ? cuantos(n) + " " + idioma(s) : "Pronto habrá juegos"}</small></span>
+        <span class="go">${icon("i-arrow")}</span>
+      </span>
+    </a>`;
+  }
+
+  function tarjeta(j, conDonde, nuevo) {
+    const s = seccion(j.seccion);
+    const tags = (j.extras || []).filter(e => EXTRAS[e]).map(e => `<span class="tag">${icon(EXTRAS[e][0])}${EXTRAS[e][1]}</span>`).join("");
+    return `<a class="card" href="${esc(j.archivo)}" style="--c:${esc(s.color)}">
+      <span class="shot"><img src="${esc(captura(j))}" alt="" loading="lazy" onerror="this.remove()">${nuevo ? '<span class="sticker">¡Nuevo!</span>' : ""}<span class="play">${icon("i-play")}</span></span>
+      <span class="card-body">
+        <h3 class="card-title">${esc(j.titulo)}</h3>
+        <span class="card-text">${esc(j.texto)}</span>
+        <span class="tags">${conDonde ? `<span class="tag where">${esc(donde(s) + ", " + s.asignatura)}</span>` : ""}${tags}</span>
+      </span>
+    </a>`;
+  }
+
+  // ---------- home ----------
+  function cabeceraPortada() {
+    return `<div class="wrap hero">
+      <div class="hero-title">
+        <h1>Juegos interactivos para la pizarra digital</h1>
+        <p class="lead">Para Infantil y Primaria, en inglés y en español. Elige una carpeta y ¡a jugar!</p>
+      </div>
+      <label class="search">${icon("i-search")}<span class="sr">Buscar un juego</span><input id="q" type="search" placeholder="Busca un juego o un tema" autocomplete="off" enterkeyhint="search"></label>
+      <figure class="board">
+        <div class="board-frame">
+          <a class="board-screen" id="screen" href="#">
+            ${JUEGOS.map(j => `<img src="${esc(captura(j))}" alt="">`).join("")}
+            <span class="board-play">${icon("i-play")}</span>
+          </a>
+          <span class="postit" aria-hidden="true">¡Toca la pizarra para jugar!</span>
+        </div>
+        <div class="board-tray" aria-hidden="true"><i></i><i></i><i></i></div>
+        <figcaption class="board-cap">
+          <span class="cap-text"><strong id="capTitle"></strong><span id="capWhere"></span></span>
+          <span class="dots">${JUEGOS.map(j => `<button type="button" aria-label="Ver ${esc(j.titulo)}"></button>`).join("")}</span>
+        </figcaption>
+      </figure>
+    </div>`;
+  }
+
+  // The whiteboard shows each game in turn; it stops while the mouse or focus is on it.
+  function iniciarPizarra() {
+    const screen = document.getElementById("screen");
+    if (!screen || !JUEGOS.length) return;
+    const imgs = [...screen.querySelectorAll("img")];
+    const dots = [...document.querySelectorAll(".dots button")];
+    const board = screen.closest(".board");
+    let actual = 0, timer = null;
+    const mostrar = k => {
+      actual = (k + JUEGOS.length) % JUEGOS.length;
+      const j = JUEGOS[actual], s = seccion(j.seccion);
+      imgs.forEach((im, x) => im.classList.toggle("on", x === actual));
+      dots.forEach((d, x) => d.setAttribute("aria-current", x === actual ? "true" : "false"));
+      screen.href = j.archivo;
+      screen.setAttribute("aria-label", "Jugar a " + j.titulo);
+      document.getElementById("capTitle").textContent = j.titulo;
+      document.getElementById("capWhere").textContent = donde(s) + ", " + s.asignatura;
+    };
+    const parar = () => { clearInterval(timer); timer = null; };
+    const seguir = () => { parar(); if (!reduce && !document.hidden) timer = setInterval(() => mostrar(actual + 1), 4500); };
+    dots.forEach((d, x) => d.addEventListener("click", () => { mostrar(x); seguir(); }));
+    board.addEventListener("mouseenter", parar);
+    board.addEventListener("mouseleave", seguir);
+    board.addEventListener("focusin", parar);
+    board.addEventListener("focusout", seguir);
+    mostrar(0);
+    seguir();
+    pizarra = { parar, seguir };
   }
 
   function portada() {
-    const hoy = new Date();
+    const hoy = Date.now();
     const nuevos = JUEGOS
-      .filter(j => j.fecha > PRIMERA_SUBIDA && (hoy - new Date(j.fecha)) / 864e5 <= DIAS_NOVEDAD)
+      .filter(j => j.fecha > PRIMERA_SUBIDA && (hoy - new Date(j.fecha + "T12:00:00")) / 864e5 <= DIAS_NOVEDAD)
       .sort((a, b) => b.fecha.localeCompare(a.fecha))
-      .slice(0, 4);
-
-    const bloques = [];
-    if (nuevos.length) {
-      bloques.push(h("section", { class: "block" }, h("h2", {}, "✨ Novedades"),
-        h("div", { class: "grid", style: "margin-top:18px" }, nuevos.map(j => tarjeta(j, true)))));
-    }
-    for (const etapa of ["Infantil", "Primaria"]) {
-      const secs = SECCIONES.filter(s => s.etapa === etapa);
-      if (!secs.length) continue;
-      const cursos = [...new Set(secs.map(s => s.curso))];
-      bloques.push(h("section", { class: "block" }, h("h2", {}, etapa),
-        cursos.map(c => c
-          ? h("div", { class: "course" }, h("h3", {}, c), h("div", { class: "doors" }, secs.filter(s => s.curso === c).map(puerta)))
-          : h("div", { class: "doors" }, secs.filter(s => !s.curso).map(puerta)))));
-    }
-    return bloques;
-  }
-
-  function paginaSeccion(s) {
-    const juegos = juegosDe(s.id);
-    const unidades = [...new Set(juegos.map(j => j.unidad))];
-    return [
-      h("a", { class: "back", href: "#" }, "← Volver al inicio"),
-      h("div", { class: "sec-head", style: `--c:${s.color}` },
-        h("span", { class: "ico", "aria-hidden": "true" }, s.icono),
-        h("div", {},
-          h("div", { class: "where" }, s.curso || s.etapa),
-          h("h2", {}, s.asignatura))),
-      juegos.length
-        ? unidades.map(u => h("section", { class: "unit" }, h("h3", {}, u),
-            h("div", { class: "grid" }, juegos.filter(j => j.unidad === u).map(j => tarjeta(j, false)))))
-        : h("div", { class: "soon" }, "Muy pronto habrá juegos aquí. 🌟"),
-    ];
-  }
-
-  function paginaComoUsar() {
-    return [
-      h("a", { class: "back", href: "#" }, "← Volver al inicio"),
-      h("div", { class: "howto" },
-        h("h2", {}, "Cómo usar los juegos"),
-        h("ul", {},
-          h("li", {}, "Funcionan en el navegador (Chrome, Edge, Safari…). No hay que instalar nada ni registrarse."),
-          h("li", {}, "Están pensados para la pizarra digital: los niños tocan la pantalla directamente."),
-          h("li", {}, "Usa el botón ⛶ del juego para verlo a pantalla completa."),
-          h("li", {}, "En los juegos con «Panel del profe», el botón PROFE abre las opciones para la maestra o el maestro."),
-          h("li", {}, "Los juegos con «Lista de clase» reparten los turnos por alumno. La lista se guarda solo en el ordenador donde la escribes."),
-          h("li", {}, "Los juegos con «🔊 Con voz» leen las palabras en voz alta: conecta los altavoces."),
-          h("li", {}, "Puedes compartir el enlace de esta web con otros profes."))),
-    ];
+      .slice(0, 3);
+    const claves = [...new Set(SECCIONES.map(s => s.etapa + "|" + s.curso))];
+    const grupos = claves.map(k => {
+      const secs = SECCIONES.filter(s => s.etapa + "|" + s.curso === k);
+      return `<div class="group" style="--n:${secs.length}">
+        <h2 class="group-name">${esc(donde(secs[0]))}</h2>
+        <div class="folders">${secs.map(carpeta).join("")}</div>
+      </div>`;
+    }).join("");
+    return (nuevos.length ? `<section class="wrap block"><h2 class="block-title">Novedades</h2><div class="cards">${nuevos.map(j => tarjeta(j, true, true)).join("")}</div></section>` : "")
+      + `<section class="wrap block" aria-label="Carpetas por curso"><div class="groups">${grupos}</div></section>`;
   }
 
   function busqueda(q) {
-    const norm = t => t.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "");
     const palabras = norm(q).split(/\s+/).filter(Boolean);
     const hits = JUEGOS.filter(j => {
       const s = seccion(j.seccion);
-      const texto = norm([j.titulo, j.texto, j.unidad, s.asignatura, s.curso, s.etapa].join(" "));
-      return palabras.every(p => texto.includes(p));
+      const t = norm([j.titulo, j.texto, j.unidad, s.asignatura, s.curso, s.etapa].join(" "));
+      return palabras.every(p => t.includes(p));
     });
-    return [
-      h("h2", { class: "results-title" }, `Resultados para «${q}»`),
-      hits.length
-        ? h("div", { class: "grid" }, hits.map(j => tarjeta(j, true)))
-        : h("p", { class: "none" }, "No hay ningún juego con esas palabras. Prueba con otra."),
-    ];
+    return `<section class="wrap block">
+      <h2 class="block-title">${hits.length ? `${cuantos(hits.length)} para «${esc(q)}»` : `Ningún juego para «${esc(q)}»`}</h2>
+      ${hits.length ? `<div class="cards">${hits.map(j => tarjeta(j, true)).join("")}</div>` : `<p class="empty-search">Prueba con otra palabra, por ejemplo «colours», «body» o «dinosaurs».</p>`}
+    </section>`;
+  }
+
+  // ---------- a subject ----------
+  function cabeceraSeccion(s) {
+    const n = juegosDe(s.id).length;
+    return `<div class="wrap sec-head">
+      <a class="back-link" href="#">${icon("i-back")}Todas las carpetas</a>
+      <div class="cover" style="--c:${esc(s.color)}">
+        <span class="cover-back"><span class="cover-tab">${esc(donde(s))}</span></span>
+        <span aria-hidden="true">${hojas(s)}</span>
+        <div class="cover-front">
+          <span class="ico">${icon("d-" + esc(s.dibujo))}</span>
+          <div><h1>${esc(s.asignatura)}</h1><p>${n ? `${cuantos(n)} ${idioma(s)} para ${esc(donde(s))}` : `Pronto habrá juegos ${idioma(s)}`}</p></div>
+        </div>
+      </div>
+    </div>`;
+  }
+
+  function paginaSeccion(s) {
+    const js = juegosDe(s.id);
+    if (!js.length) {
+      return `<section class="wrap block"><div class="soon">
+        <span class="ico" style="color:${esc(s.color)}">${icon("d-" + esc(s.dibujo))}</span>
+        <p><strong>Esta carpeta todavía está vacía.</strong><br>Muy pronto habrá juegos de ${esc(s.asignatura)} aquí.</p>
+      </div></section>`;
+    }
+    return [...new Set(js.map(j => j.unidad))].map(u => {
+      const ju = js.filter(j => j.unidad === u);
+      return `<section class="wrap block">
+        <h2 class="unit-title">${esc(u)} <span>${cuantos(ju.length)}</span></h2>
+        <div class="cards">${ju.map(j => tarjeta(j)).join("")}</div>
+      </section>`;
+    }).join("");
+  }
+
+  // ---------- how to use them ----------
+  function cabeceraAyuda() {
+    return `<div class="wrap howto-head">
+      <a class="back-link" href="#">${icon("i-back")}Todas las carpetas</a>
+      <h1>Cómo usar los juegos</h1>
+      <p class="lead">Lo que conviene saber antes de abrirlos en clase.</p>
+    </div>`;
+  }
+
+  function paginaAyuda() {
+    return `<section class="wrap block"><div class="tips">${AYUDA.map(([ic, k, t, p]) =>
+      `<div class="tip"><span class="ico" style="--k:${k}">${icon(ic)}</span><div><h2>${t}</h2><p>${p}</p></div></div>`
+    ).join("")}</div></section>`;
+  }
+
+  // ---------- which page to show ----------
+  function animar() {
+    view.classList.remove("fade");
+    void view.offsetWidth;
+    view.classList.add("fade");
   }
 
   function pintar() {
-    const q = search.value.trim();
+    if (pizarra) { pizarra.parar(); pizarra = null; }
     const id = decodeURIComponent(location.hash.slice(1));
     const s = seccion(id);
-    let contenido, titulo = "Juegos interactivos de Laura";
-    if (q) contenido = busqueda(q);
-    else if (s) { contenido = paginaSeccion(s); titulo = `${s.asignatura} · ${s.curso || s.etapa} · ${titulo}`; }
-    else if (id === "como-usar") { contenido = paginaComoUsar(); titulo = `Cómo usar los juegos · ${titulo}`; }
-    else contenido = portada();
-    view.replaceChildren(...[contenido].flat(Infinity).filter(Boolean));
-    document.title = titulo;
+    if (s) {
+      wallContent.innerHTML = cabeceraSeccion(s);
+      view.innerHTML = paginaSeccion(s);
+      document.title = `${s.asignatura}, ${donde(s)} · ${BASE}`;
+    } else if (id === "como-usar") {
+      wallContent.innerHTML = cabeceraAyuda();
+      view.innerHTML = paginaAyuda();
+      document.title = "Cómo usar los juegos · " + BASE;
+    } else {
+      wallContent.innerHTML = cabeceraPortada();
+      view.innerHTML = portada();
+      document.title = BASE;
+      iniciarPizarra();
+      const q = document.getElementById("q");
+      q.addEventListener("input", () => {
+        const t = q.value.trim();
+        view.innerHTML = t ? busqueda(t) : portada();
+      });
+    }
+    animar();
   }
 
-  window.addEventListener("hashchange", () => { search.value = ""; pintar(); window.scrollTo(0, 0); });
-  search.addEventListener("input", pintar);
+  window.addEventListener("hashchange", () => { pintar(); window.scrollTo(0, 0); });
+  document.addEventListener("visibilitychange", () => {
+    if (pizarra) document.hidden ? pizarra.parar() : pizarra.seguir();
+  });
+
+  // Share the web: the phone's share menu, or copy the link on a computer.
+  document.getElementById("share").addEventListener("click", async e => {
+    const label = e.currentTarget.querySelector("span");
+    const url = location.origin + location.pathname;
+    try {
+      if (navigator.share && matchMedia("(pointer: coarse)").matches) {
+        await navigator.share({ title: BASE, url });
+        return;
+      }
+      await navigator.clipboard.writeText(url);
+      label.textContent = "¡Enlace copiado!";
+      setTimeout(() => { label.textContent = "Compartir la web"; }, 2500);
+    } catch (err) {}
+  });
+
   pintar();
+}
 </script>
 </body>
 </html>

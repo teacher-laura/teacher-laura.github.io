@@ -20,9 +20,19 @@ Web pública con los juegos interactivos (en inglés, para Infantil y Primaria, 
 
 ## Estructura
 
-- `datos.js`: la lista de la web. `SECCIONES` son las "puertas" de la portada (etapa, curso y asignatura) y `JUEGOS` son los juegos (sección, unidad, icono, texto, extras y fecha).
-- `index.html`: la página que pinta todo a partir de `datos.js`: la portada por etapas (Infantil / Primaria → curso → asignatura), una página por sección con los juegos agrupados por unidad (`#id-de-la-seccion`), el buscador, "Novedades" y la página `#como-usar`. Normalmente no hace falta tocarla.
+- `datos.js`: la lista de la web. `SECCIONES` son las carpetas de la portada (etapa, curso, asignatura, dibujo y color) y `JUEGOS` son los juegos (sección, unidad, texto, extras y fecha). La pizarra de la portada enseña los juegos en el orden de `JUEGOS`.
+- `index.html`: la página que pinta todo a partir de `datos.js`: la portada, una página por sección con los juegos agrupados por unidad (`#id-de-la-seccion`), el buscador, "Novedades" y la página `#como-usar`. Normalmente no hace falta tocarla.
 - `juegos/`: un archivo HTML por juego, autocontenido.
+- `img/juegos/`: una captura por juego (`mismo-nombre.jpg`, 960x540). Se usa en la pizarra, en las carpetas y en las tarjetas. Si falta, la tarjeta sale sin imagen.
+- `img/compartir.jpg`: la imagen de vista previa al compartir el enlace (WhatsApp, etc.). `favicon.svg`: el icono de la pestaña.
+- `herramientas/captura.sh`: hace la captura de un juego con Chrome sin ventana.
+- `.nojekyll`: hace que GitHub Pages sirva los archivos tal cual.
+
+## Diseño
+
+La idea es un aula: una pared amarilla (`#FFD43B`) con una cenefa de ondas, una pizarra digital que va enseñando los juegos de verdad, y una carpeta de color por asignatura con las capturas asomando. Las asignaturas tienen color fijo: English rojo `#CF4128`, Natural Science verde `#1E8449`, Ciencias Sociales azul `#2A66C8` (los tres con contraste suficiente para texto blanco). Letras: Fredoka (títulos), Nunito (texto) y Playpen Sans solo en el pósit. La usuaria quiere una web visual y dinámica pero que no sea cargante: nada de adornos que no informen, y como mucho un movimiento suave por cosa.
+
+Para probar el móvil usa el navegador del panel con el tamaño "mobile": Chrome sin ventana no baja de 500 px de ancho y da capturas engañosas.
 
 ## Qué da la usuaria
 
@@ -31,7 +41,8 @@ Es profe de inglés en Infantil. En 1º de Primaria da Natural Science (en ingl�
 ## Añadir un juego nuevo
 
 1. Mueve el archivo a `juegos/` con un nombre en minúsculas, con guiones y sin espacios, tildes ni signos (por ejemplo, `Dino World!.html` → `juegos/dino-world.html`).
-2. Añade su línea en `JUEGOS` dentro de `datos.js`, con la fecha de hoy. Si no sabes a qué curso, asignatura o unidad pertenece, pregúntaselo. Escribe una descripción breve basada en lo que hace el juego y pon en `extras` solo lo que el juego tenga de verdad (botón PROFE, lista de clase, voz).
-3. Comprueba con un servidor local (no con `file://`, que no carga `datos.js`) que la tarjeta aparece y que el juego se abre. Después, haz commit y push.
+2. Haz su captura con `bash herramientas/captura.sh nombre-del-juego` y mírala. Si la pantalla de inicio sale vacía o rara, dilo.
+3. Añade su línea en `JUEGOS` dentro de `datos.js`, con la fecha de hoy. Si no sabes a qué curso, asignatura o unidad pertenece, pregúntaselo. Escribe una descripción breve basada en lo que hace el juego y pon en `extras` solo lo que el juego tenga de verdad (botón PROFE, lista de clase, voz).
+4. Comprueba con un servidor local (no con `file://`, que no carga `datos.js`) que la tarjeta aparece y que el juego se abre. Después, haz commit y push.
 
 No cambies el contenido de los juegos salvo que ella lo pida.
