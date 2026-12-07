@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Juegos interactivos de Laura</title>
-<meta name="description" content="Juegos interactivos en inglés para Infantil y Primaria, pensados para la pizarra digital.">
+<meta name="description" content="Juegos interactivos para Infantil y Primaria, pensados para la pizarra digital.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
@@ -15,12 +15,11 @@
     --soft: #6b6878;
     --line: #ece3d3;
     --card: #ffffff;
-    --body: #ff8a5b;
-    --numbers: #3fa7d6;
-    --words: #59b36b;
-    --nature: #b07cd8;
+    --accent: #ff8a5b;
+    --focus: #3a9bd1;
   }
   * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
   body {
     margin: 0;
     font-family: "Nunito", system-ui, sans-serif;
@@ -29,188 +28,282 @@
       radial-gradient(circle at 1px 1px, #efe4cf 1px, transparent 0) 0 0 / 22px 22px,
       var(--paper);
     min-height: 100vh;
-  }
-  header {
-    max-width: 1100px;
-    margin: 0 auto;
-    padding: 56px 24px 24px;
-  }
-  h1 {
-    font-family: "Fredoka", sans-serif;
-    font-weight: 600;
-    font-size: clamp(2rem, 5vw, 3.2rem);
-    line-height: 1.1;
-    margin: 0 0 12px;
-    text-wrap: balance;
-  }
-  h1 span { color: var(--body); }
-  .intro {
-    font-size: 1.1rem;
-    color: var(--soft);
-    max-width: 60ch;
-    margin: 0;
-  }
-  .filters {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
-    margin-top: 28px;
-  }
-  .filters button {
-    font: 600 1rem "Nunito", sans-serif;
-    padding: 10px 18px;
-    border-radius: 999px;
-    border: 2px solid var(--line);
-    background: var(--card);
-    color: var(--ink);
-    cursor: pointer;
-  }
-  .filters button[aria-pressed="true"] {
-    background: var(--ink);
-    border-color: var(--ink);
-    color: #fff;
-  }
-  .filters button:focus-visible, .card:focus-visible {
-    outline: 3px solid var(--numbers);
-    outline-offset: 3px;
-  }
-  main {
-    max-width: 1100px;
-    margin: 0 auto;
-    padding: 12px 24px 64px;
-  }
-  .grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
-    gap: 20px;
-  }
-  .card {
-    --c: var(--body);
     display: flex;
     flex-direction: column;
+  }
+  a { color: inherit; }
+  .wrap { width: 100%; max-width: 1100px; margin: 0 auto; padding: 0 24px; }
+  h1, h2, h3 { font-family: "Fredoka", sans-serif; font-weight: 600; margin: 0; }
+  :focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+
+  /* ---------- cabecera ---------- */
+  header { padding: 48px 0 8px; }
+  .home-link { text-decoration: none; }
+  h1 { font-size: clamp(2rem, 5vw, 3.1rem); line-height: 1.1; text-wrap: balance; }
+  h1 span { color: var(--accent); }
+  .intro { font-size: 1.1rem; color: var(--soft); max-width: 60ch; margin: 12px 0 0; }
+  .search {
+    margin-top: 24px;
+    width: min(100%, 460px);
+    font: 600 1.05rem "Nunito", sans-serif;
+    padding: 14px 18px 14px 46px;
+    border-radius: 999px;
+    border: 2px solid var(--line);
+    background: var(--card) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' fill='none' stroke='%236b6878' stroke-width='2.5' stroke-linecap='round'%3E%3Ccircle cx='8.5' cy='8.5' r='6'/%3E%3Cpath d='m13 13 5 5'/%3E%3C/svg%3E") no-repeat 18px center;
+    color: var(--ink);
+  }
+  .search:focus { border-color: var(--focus); outline: none; }
+
+  main { flex: 1; padding: 8px 0 64px; }
+
+  /* ---------- bloques de la portada ---------- */
+  .block { margin-top: 40px; }
+  .block > h2 { font-size: 1.9rem; display: flex; align-items: center; gap: 12px; }
+  .block > h2::after { content: ""; flex: 1; height: 2px; background: var(--line); }
+  .course { margin-top: 18px; }
+  .course h3 { font-size: 1.2rem; color: var(--soft); font-weight: 500; margin-bottom: 12px; }
+  .block > .doors { margin-top: 18px; }
+
+  .doors { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 18px; }
+  .door {
+    --c: var(--accent);
+    display: flex; align-items: center; gap: 16px;
+    padding: 20px;
+    border-radius: 22px;
+    text-decoration: none;
+    background: color-mix(in srgb, var(--c) 14%, white);
+    border: 2px solid color-mix(in srgb, var(--c) 40%, white);
+    transition: transform .15s ease, box-shadow .15s ease;
+  }
+  .door:hover { transform: translateY(-3px); box-shadow: 0 10px 24px rgba(60, 40, 10, .10); }
+  .door .ico {
+    flex: none; display: grid; place-items: center;
+    width: 64px; height: 64px; font-size: 36px;
+    border-radius: 18px; background: #fff;
+  }
+  .door strong { display: block; font: 600 1.3rem "Fredoka", sans-serif; }
+  .door small { display: block; margin-top: 2px; color: color-mix(in srgb, var(--c) 70%, black); font-weight: 700; font-size: .9rem; }
+  .door.empty { opacity: .65; }
+
+  /* ---------- página de una sección ---------- */
+  .back {
+    display: inline-flex; align-items: center; gap: 6px;
+    margin-top: 28px;
+    font-weight: 700; text-decoration: none; color: var(--soft);
+  }
+  .back:hover { color: var(--ink); }
+  .sec-head { display: flex; align-items: center; gap: 18px; margin-top: 18px; }
+  .sec-head .ico {
+    flex: none; display: grid; place-items: center;
+    width: 76px; height: 76px; font-size: 44px; border-radius: 22px;
+    background: color-mix(in srgb, var(--c) 18%, white);
+  }
+  .sec-head .where { color: var(--soft); font-weight: 700; }
+  .sec-head h2 { font-size: clamp(1.8rem, 4vw, 2.5rem); }
+  .unit { margin-top: 36px; }
+  .unit h3 { font-size: 1.35rem; margin-bottom: 14px; }
+  .soon {
+    margin-top: 36px; padding: 28px; border-radius: 22px;
+    border: 2px dashed var(--line); color: var(--soft); font-size: 1.1rem; text-align: center;
+  }
+
+  /* ---------- tarjetas de juego ---------- */
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 20px; }
+  .card {
+    --c: var(--accent);
+    display: flex; flex-direction: column;
     background: var(--card);
     border: 2px solid var(--line);
     border-radius: 20px;
     text-decoration: none;
-    color: inherit;
     overflow: hidden;
     transition: transform .15s ease, box-shadow .15s ease;
   }
-  .card:hover {
-    transform: translateY(-4px);
-    box-shadow: 0 10px 24px rgba(60, 40, 10, .10);
-  }
+  .card:hover { transform: translateY(-4px); box-shadow: 0 10px 24px rgba(60, 40, 10, .10); }
   .card .pic {
-    display: grid;
-    place-items: center;
-    height: 130px;
-    font-size: 64px;
-    background: color-mix(in srgb, var(--c) 18%, white);
-    border-bottom: 2px solid color-mix(in srgb, var(--c) 35%, white);
+    display: grid; place-items: center; height: 120px; font-size: 60px;
+    background: color-mix(in srgb, var(--c) 16%, white);
+    border-bottom: 2px solid color-mix(in srgb, var(--c) 32%, white);
   }
-  .card .txt { padding: 16px 18px 20px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
-  .card h2 {
-    font-family: "Fredoka", sans-serif;
-    font-weight: 600;
-    font-size: 1.35rem;
-    margin: 0;
-  }
+  .card .txt { padding: 16px 18px 18px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
+  .card h4 { font: 600 1.3rem "Fredoka", sans-serif; margin: 0; }
   .card p { margin: 0; color: var(--soft); font-size: .95rem; }
+  .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: auto; padding-top: 10px; }
   .tag {
-    align-self: flex-start;
-    margin-top: auto;
-    padding-top: 10px;
-    font-size: .8rem;
-    font-weight: 700;
-    letter-spacing: .03em;
-    text-transform: uppercase;
-    color: color-mix(in srgb, var(--c) 75%, black);
+    font-size: .78rem; font-weight: 700;
+    padding: 3px 10px; border-radius: 999px;
+    background: #f5efe4; color: var(--soft);
   }
-  .card[data-cat="body"]    { --c: var(--body); }
-  .card[data-cat="numbers"] { --c: var(--numbers); }
-  .card[data-cat="words"]   { --c: var(--words); }
-  .card[data-cat="nature"]  { --c: var(--nature); }
-  footer {
-    max-width: 1100px;
-    margin: 0 auto;
-    padding: 0 24px 40px;
-    color: var(--soft);
-    font-size: .9rem;
-  }
+  .tag.where { background: color-mix(in srgb, var(--c) 16%, white); color: color-mix(in srgb, var(--c) 70%, black); }
+
+  .results-title { margin: 36px 0 16px; font-size: 1.4rem; }
+  .none { color: var(--soft); font-size: 1.1rem; }
+
+  /* ---------- cómo usarlos ---------- */
+  .howto { max-width: 680px; margin-top: 18px; font-size: 1.08rem; line-height: 1.6; }
+  .howto h2 { font-size: clamp(1.8rem, 4vw, 2.4rem); margin-bottom: 10px; }
+  .howto ul { padding-left: 1.2em; }
+  .howto li { margin: 10px 0; }
+
+  footer { padding: 24px 0 40px; color: var(--soft); font-size: .95rem; }
+  footer .wrap { display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: space-between; }
+  footer a { font-weight: 700; }
 </style>
 </head>
 <body>
+
 <header>
-  <h1>Juegos interactivos <span>de Laura</span></h1>
-  <p class="intro">Juegos en inglés para Infantil y Primaria, pensados para la pizarra digital. Pulsa un juego para abrirlo. Puedes usarlos en clase libremente.</p>
-  <div class="filters" role="group" aria-label="Filtrar por tema" id="filters"></div>
+  <div class="wrap">
+    <a class="home-link" href="#"><h1>Juegos interactivos <span>de Laura</span></h1></a>
+    <p class="intro">Juegos para Infantil y Primaria, pensados para la pizarra digital. Elige tu curso y abre un juego. Puedes usarlos en clase libremente.</p>
+    <input class="search" id="search" type="search" placeholder="Buscar un juego o un tema…" aria-label="Buscar un juego o un tema">
+  </div>
 </header>
 
 <main>
-  <div class="grid" id="grid"></div>
+  <div class="wrap" id="view"></div>
 </main>
 
 <footer>
-  Hecho con cariño por una profe de primaria.
+  <div class="wrap">
+    <span>Hecho con cariño por una profe de Infantil y Primaria.</span>
+    <a href="#como-usar">Cómo usar los juegos</a>
+  </div>
 </footer>
 
+<script src="datos.js"></script>
 <script>
-  // Para añadir un juego nuevo: pon el archivo en la carpeta "juegos"
-  // y añade una línea aquí abajo.
-  const TEMAS = {
-    body:    "Mi cuerpo y los sentidos",
-    numbers: "Números y colores",
-    words:   "Vocabulario",
-    nature:  "Animales y naturaleza",
-  };
+  const PRIMERA_SUBIDA = "2026-12-07";
+  const DIAS_NOVEDAD = 60;
+  const EXTRAS = { profe: "Panel del profe", lista: "Lista de clase", voz: "🔊 Con voz" };
 
-  const JUEGOS = [
-    { titulo: "My Body Games",   archivo: "juegos/my-body.html",        tema: "body",    icono: "🧍", texto: "Head, trunk and limbs: las partes del cuerpo." },
-    { titulo: "Inside My Body",  archivo: "juegos/inside-my-body.html", tema: "body",    icono: "🦴", texto: "Bones, muscles and skin: lo que hay dentro." },
-    { titulo: "My Five Senses",  archivo: "juegos/my-five-senses.html", tema: "body",    icono: "👀", texto: "See, hear, smell, taste and touch." },
-    { titulo: "Count and Tap!",  archivo: "juegos/count-and-tap.html",  tema: "numbers", icono: "🔢", texto: "Cuenta los dibujos y toca el número correcto." },
-    { titulo: "Colour Hunt",     archivo: "juegos/colour-hunt.html",    tema: "numbers", icono: "🎨", texto: "Find something blue! Busca los colores." },
-    { titulo: "In, On, Under!",  archivo: "juegos/in-on-under.html",    tema: "words",   icono: "📦", texto: "Preposiciones de lugar con turnos para la clase." },
-    { titulo: "Dino World!",     archivo: "juegos/dino-world.html",     tema: "nature",  icono: "🦕", texto: "Conoce a los dinosaurios: qué comen y cómo nacen." },
-  ];
+  const view = document.getElementById("view");
+  const search = document.getElementById("search");
+  const seccion = id => SECCIONES.find(s => s.id === id);
+  const juegosDe = id => JUEGOS.filter(j => j.seccion === id);
 
-  const grid = document.getElementById("grid");
-  const filters = document.getElementById("filters");
-
-  function pintar(tema) {
-    grid.innerHTML = "";
-    JUEGOS.filter(j => !tema || j.tema === tema).forEach(j => {
-      const a = document.createElement("a");
-      a.className = "card";
-      a.href = j.archivo;
-      a.dataset.cat = j.tema;
-      a.innerHTML = `
-        <div class="pic" aria-hidden="true">${j.icono}</div>
-        <div class="txt">
-          <h2></h2>
-          <p></p>
-          <span class="tag">${TEMAS[j.tema]}</span>
-        </div>`;
-      a.querySelector("h2").textContent = j.titulo;
-      a.querySelector("p").textContent = j.texto;
-      grid.appendChild(a);
-    });
+  // Crea un elemento: h("a", {class: "x", href: "#"}, hijo1, "texto", ...)
+  function h(tag, attrs, ...kids) {
+    const el = document.createElement(tag);
+    for (const [k, v] of Object.entries(attrs || {})) {
+      if (k === "style") el.style.cssText = v; else el.setAttribute(k, v);
+    }
+    for (const k of kids.flat()) if (k != null && k !== false) el.append(k);
+    return el;
   }
 
-  const usados = [...new Set(JUEGOS.map(j => j.tema))];
-  [["", "Todos"], ...usados.map(t => [t, TEMAS[t]])].forEach(([valor, nombre], i) => {
-    const b = document.createElement("button");
-    b.textContent = nombre;
-    b.setAttribute("aria-pressed", i === 0 ? "true" : "false");
-    b.onclick = () => {
-      filters.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", "false"));
-      b.setAttribute("aria-pressed", "true");
-      pintar(valor);
-    };
-    filters.appendChild(b);
-  });
+  const nombreSeccion = s => (s.curso ? s.curso.replace(" de Primaria", "") + " · " : "Infantil · ") + s.asignatura;
 
-  pintar("");
+  function tarjeta(j, mostrarDonde) {
+    const s = seccion(j.seccion);
+    return h("a", { class: "card", href: j.archivo, style: `--c:${s.color}` },
+      h("div", { class: "pic", "aria-hidden": "true" }, j.icono),
+      h("div", { class: "txt" },
+        h("h4", {}, j.titulo),
+        h("p", {}, j.texto),
+        h("div", { class: "tags" },
+          mostrarDonde && h("span", { class: "tag where" }, nombreSeccion(s)),
+          (j.extras || []).map(e => h("span", { class: "tag" }, EXTRAS[e] || e)))));
+  }
+
+  function puerta(s) {
+    const n = juegosDe(s.id).length;
+    return h("a", { class: "door" + (n ? "" : " empty"), href: "#" + s.id, style: `--c:${s.color}` },
+      h("span", { class: "ico", "aria-hidden": "true" }, s.icono),
+      h("span", {},
+        h("strong", {}, s.asignatura),
+        h("small", {}, n ? `${n} ${n === 1 ? "juego" : "juegos"}${s.idioma === "ES" ? " · en español" : ""}` : "Próximamente")));
+  }
+
+  function portada() {
+    const hoy = new Date();
+    const nuevos = JUEGOS
+      .filter(j => j.fecha > PRIMERA_SUBIDA && (hoy - new Date(j.fecha)) / 864e5 <= DIAS_NOVEDAD)
+      .sort((a, b) => b.fecha.localeCompare(a.fecha))
+      .slice(0, 4);
+
+    const bloques = [];
+    if (nuevos.length) {
+      bloques.push(h("section", { class: "block" }, h("h2", {}, "✨ Novedades"),
+        h("div", { class: "grid", style: "margin-top:18px" }, nuevos.map(j => tarjeta(j, true)))));
+    }
+    for (const etapa of ["Infantil", "Primaria"]) {
+      const secs = SECCIONES.filter(s => s.etapa === etapa);
+      if (!secs.length) continue;
+      const cursos = [...new Set(secs.map(s => s.curso))];
+      bloques.push(h("section", { class: "block" }, h("h2", {}, etapa),
+        cursos.map(c => c
+          ? h("div", { class: "course" }, h("h3", {}, c), h("div", { class: "doors" }, secs.filter(s => s.curso === c).map(puerta)))
+          : h("div", { class: "doors" }, secs.filter(s => !s.curso).map(puerta)))));
+    }
+    return bloques;
+  }
+
+  function paginaSeccion(s) {
+    const juegos = juegosDe(s.id);
+    const unidades = [...new Set(juegos.map(j => j.unidad))];
+    return [
+      h("a", { class: "back", href: "#" }, "← Volver al inicio"),
+      h("div", { class: "sec-head", style: `--c:${s.color}` },
+        h("span", { class: "ico", "aria-hidden": "true" }, s.icono),
+        h("div", {},
+          h("div", { class: "where" }, s.curso || s.etapa),
+          h("h2", {}, s.asignatura))),
+      juegos.length
+        ? unidades.map(u => h("section", { class: "unit" }, h("h3", {}, u),
+            h("div", { class: "grid" }, juegos.filter(j => j.unidad === u).map(j => tarjeta(j, false)))))
+        : h("div", { class: "soon" }, "Muy pronto habrá juegos aquí. 🌟"),
+    ];
+  }
+
+  function paginaComoUsar() {
+    return [
+      h("a", { class: "back", href: "#" }, "← Volver al inicio"),
+      h("div", { class: "howto" },
+        h("h2", {}, "Cómo usar los juegos"),
+        h("ul", {},
+          h("li", {}, "Funcionan en el navegador (Chrome, Edge, Safari…). No hay que instalar nada ni registrarse."),
+          h("li", {}, "Están pensados para la pizarra digital: los niños tocan la pantalla directamente."),
+          h("li", {}, "Usa el botón ⛶ del juego para verlo a pantalla completa."),
+          h("li", {}, "En los juegos con «Panel del profe», el botón PROFE abre las opciones para la maestra o el maestro."),
+          h("li", {}, "Los juegos con «Lista de clase» reparten los turnos por alumno. La lista se guarda solo en el ordenador donde la escribes."),
+          h("li", {}, "Los juegos con «🔊 Con voz» leen las palabras en voz alta: conecta los altavoces."),
+          h("li", {}, "Puedes compartir el enlace de esta web con otros profes."))),
+    ];
+  }
+
+  function busqueda(q) {
+    const norm = t => t.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "");
+    const palabras = norm(q).split(/\s+/).filter(Boolean);
+    const hits = JUEGOS.filter(j => {
+      const s = seccion(j.seccion);
+      const texto = norm([j.titulo, j.texto, j.unidad, s.asignatura, s.curso, s.etapa].join(" "));
+      return palabras.every(p => texto.includes(p));
+    });
+    return [
+      h("h2", { class: "results-title" }, `Resultados para «${q}»`),
+      hits.length
+        ? h("div", { class: "grid" }, hits.map(j => tarjeta(j, true)))
+        : h("p", { class: "none" }, "No hay ningún juego con esas palabras. Prueba con otra."),
+    ];
+  }
+
+  function pintar() {
+    const q = search.value.trim();
+    const id = decodeURIComponent(location.hash.slice(1));
+    const s = seccion(id);
+    let contenido, titulo = "Juegos interactivos de Laura";
+    if (q) contenido = busqueda(q);
+    else if (s) { contenido = paginaSeccion(s); titulo = `${s.asignatura} · ${s.curso || s.etapa} · ${titulo}`; }
+    else if (id === "como-usar") { contenido = paginaComoUsar(); titulo = `Cómo usar los juegos · ${titulo}`; }
+    else contenido = portada();
+    view.replaceChildren(...[contenido].flat(Infinity).filter(Boolean));
+    document.title = titulo;
+  }
+
+  window.addEventListener("hashchange", () => { search.value = ""; pintar(); window.scrollTo(0, 0); });
+  search.addEventListener("input", pintar);
+  pintar();
 </script>
 </body>
 </html>
