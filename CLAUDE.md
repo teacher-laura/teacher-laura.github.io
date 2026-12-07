@@ -30,13 +30,15 @@ Web pública con los juegos interactivos (en inglés, para Infantil y Primaria, 
 
 ## Diseño
 
-La idea es un aula: una pared amarilla (`#FFD43B`) con una cenefa de ondas, una pizarra digital que va enseñando los juegos de verdad, y una carpeta de color por asignatura con las capturas asomando. Las asignaturas tienen color fijo: English rojo `#CF4128`, Natural Science verde `#1E8449`, Ciencias Sociales azul `#2A66C8` (los tres con contraste suficiente para texto blanco). Letras: Fredoka (títulos), Nunito (texto) y Playpen Sans solo en el pósit. La usuaria quiere una web visual y dinámica pero que no sea cargante: nada de adornos que no informen, y como mucho un movimiento suave por cosa.
+La idea es un aula: una pared amarilla (`#FFD43B`) con una cenefa de ondas, una pizarra digital que va enseñando los juegos de verdad, y una carpeta de color por asignatura con las capturas asomando. Las asignaturas tienen color fijo: English rojo `#CF4128`, Natural Science verde `#1E8449`, Ciencias Sociales azul `#2A66C8` y Festividades morado `#7B3FA8` (todos con contraste suficiente para texto blanco). Letras: Fredoka (títulos), Nunito (texto) y Playpen Sans solo en el pósit. La usuaria quiere una web visual y dinámica pero que no sea cargante: nada de adornos que no informen, y como mucho un movimiento suave por cosa.
 
 Para probar el móvil usa el navegador del panel con el tamaño "mobile": Chrome sin ventana no baja de 500 px de ancho y da capturas engañosas.
 
 ## Qué da la usuaria
 
 Es profe de inglés en Infantil. En 1º de Primaria da Natural Science (en inglés), Ciencias Sociales (en español) e Inglés. También da Robótica y Atención Educativa en 5º, pero para esas no hace juegos (no tienen sección). Puede cambiar de curso otros años: en ese caso se añaden secciones nuevas en `SECCIONES`.
+
+Los juegos de fiestas (Halloween, Navidad, Carnaval…) van en la carpeta `festividades` (grupo «Todo el año»). Su `unidad` es el nombre de la fiesta tal como sale en `FIESTAS` (`datos.js`) y llevan `para` con el curso («Infantil», «1º de Primaria»…). En los meses de cada fiesta, sus juegos salen los primeros en la pizarra de la portada y en la carpeta. Si un juego de fiesta también es de una unidad de una asignatura, `seccion` puede llevar las dos: `["festividades", "1-english"]`. Si sale una fiesta nueva, añádela a `FIESTAS` con sus meses.
 
 ## Añadir un juego nuevo
 

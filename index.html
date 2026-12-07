@@ -91,6 +91,7 @@ main{flex:1;padding:34px 0 88px}
 /* ---------- folders, one per subject ---------- */
 .groups{display:flex;flex-wrap:wrap;gap:30px 28px}
 .group{flex:var(--n) 1 calc(var(--n) * 230px + (var(--n) - 1) * 20px)}
+.group.fiestas{flex:0 1 max(230px,calc((100% - 88px) / 4))}
 .group-name{display:flex;align-items:center;gap:14px;margin-bottom:12px;font-size:1.4rem}
 .group-name::after{content:"";flex:1;height:3px;border-radius:2px;background:var(--line)}
 .folders{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:20px}
@@ -177,7 +178,7 @@ main{flex:1;padding:34px 0 88px}
   .hero{grid-template-columns:minmax(0,1fr);grid-template-areas:"title" "board" "search";grid-template-rows:auto;row-gap:24px;padding-top:12px}
   .board{margin-top:14px}
   .search{max-width:none;margin-top:0}
-  .group{flex-basis:100%}
+  .group,.group.fiestas{flex-basis:100%}
   .folders{grid-template-columns:minmax(0,1fr)}
   .folder{height:186px}
   .tips{grid-template-columns:minmax(0,1fr)}
@@ -222,6 +223,13 @@ main{flex:1;padding:34px 0 88px}
     <path d="M9 20h28M11.5 12.5h23M11.5 27.5h23" fill="none" stroke="#fff" stroke-width="2"/>
     <path d="M37.5 8.5A18 18 0 0 1 24 38.5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
     <path d="M24 38.5v4M16 43h16" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="d-fiestas" viewBox="0 0 48 48">
+    <rect x="7" y="21" width="34" height="22" rx="4" fill="currentColor"/>
+    <rect x="4" y="13" width="40" height="10" rx="3.5" fill="currentColor"/>
+    <path d="M24 13v30" stroke="#fff" stroke-width="4"/>
+    <path d="M4 23h40" stroke="#fff" stroke-width="2"/>
+    <path d="M24 13c-3-7-12-9-12-3.5S20 13 24 13zM24 13c3-7 12-9 12-3.5S28 13 24 13z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/>
   </symbol>
   <symbol id="i-search" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></g></symbol>
   <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
@@ -281,11 +289,23 @@ main{flex:1;padding:34px 0 88px}
   const esc = t => String(t).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
   const icon = id => `<svg aria-hidden="true"><use href="#${id}"/></svg>`;
   const seccion = id => SECCIONES.find(s => s.id === id);
-  const juegosDe = id => JUEGOS.filter(j => j.seccion === id);
+  const secsDe = j => [].concat(j.seccion);
+  const principal = j => seccion(secsDe(j)[0]);
+  const juegosDe = id => JUEGOS.filter(j => secsDe(j).includes(id));
   const captura = j => "img/juegos/" + j.archivo.replace(/^.*\//, "").replace(/\.html$/, "") + ".jpg";
   const donde = s => s.curso || s.etapa;
   const cuantos = n => n + (n === 1 ? " juego" : " juegos");
-  const idioma = s => s.idioma === "ES" ? "en español" : "en inglés";
+  const idioma = s => s.idioma === "ES" ? " en español" : s.idioma === "EN" ? " en inglés" : "";
+  // Where a game lives, as the whiteboard and the search show it.
+  const lugar = j => { const s = principal(j); return j.para ? j.unidad + ", " + j.para : donde(s) + ", " + s.asignatura; };
+
+  // Festivities: games of the season come first on the whiteboard and in the Festividades folder.
+  const LISTA_FIESTAS = typeof FIESTAS !== "undefined" ? FIESTAS : [];
+  const MES = new Date().getMonth() + 1;
+  const fiesta = nombre => LISTA_FIESTAS.find(f => f.nombre === nombre);
+  const temporada = j => { const f = fiesta(j.unidad); return !f ? 1 : f.meses.includes(MES) ? 0 : 2; };
+  const ORDEN = JUEGOS.map((j, i) => [temporada(j), i, j]).sort((a, b) => a[0] - b[0] || a[1] - b[1]).map(x => x[2]);
+  const ordenUnidad = u => { const f = fiesta(u); return !f ? [3, 0] : [f.meses.includes(MES) ? 0 : 1, LISTA_FIESTAS.indexOf(f)]; };
   const norm = t => String(t).toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "");
 
   // The game sheets that peek out of a folder (blank sheets when it is still empty).
@@ -303,21 +323,20 @@ main{flex:1;padding:34px 0 88px}
       <span aria-hidden="true">${hojas(s)}</span>
       <span class="folder-front">
         <span class="ico">${icon("d-" + esc(s.dibujo))}</span>
-        <span class="folder-label"><strong>${esc(s.asignatura)}</strong><small>${n ? cuantos(n) + " " + idioma(s) : "Pronto habrá juegos"}</small></span>
+        <span class="folder-label"><strong>${esc(s.asignatura)}</strong><small>${n ? cuantos(n) + idioma(s) : "Pronto habrá juegos"}</small></span>
         <span class="go">${icon("i-arrow")}</span>
       </span>
     </a>`;
   }
 
-  function tarjeta(j, conDonde, nuevo) {
-    const s = seccion(j.seccion);
+  function tarjeta(j, conDonde, nuevo, s = principal(j)) {
     const tags = (j.extras || []).filter(e => EXTRAS[e]).map(e => `<span class="tag">${icon(EXTRAS[e][0])}${EXTRAS[e][1]}</span>`).join("");
     return `<a class="card" href="${esc(j.archivo)}" style="--c:${esc(s.color)}">
       <span class="shot"><img src="${esc(captura(j))}" alt="" loading="lazy" onerror="this.remove()">${nuevo ? '<span class="sticker">¡Nuevo!</span>' : ""}<span class="play">${icon("i-play")}</span></span>
       <span class="card-body">
         <h3 class="card-title">${esc(j.titulo)}</h3>
         <span class="card-text">${esc(j.texto)}</span>
-        <span class="tags">${conDonde ? `<span class="tag where">${esc(donde(s) + ", " + s.asignatura)}</span>` : ""}${tags}</span>
+        <span class="tags">${conDonde ? `<span class="tag where">${esc(lugar(j))}</span>` : j.para ? `<span class="tag where">${esc(j.para)}</span>` : ""}${tags}</span>
       </span>
     </a>`;
   }
@@ -333,7 +352,7 @@ main{flex:1;padding:34px 0 88px}
       <figure class="board">
         <div class="board-frame">
           <a class="board-screen" id="screen" href="#">
-            ${JUEGOS.map(j => `<img src="${esc(captura(j))}" alt="">`).join("")}
+            ${ORDEN.map(j => `<img src="${esc(captura(j))}" alt="">`).join("")}
             <span class="board-play">${icon("i-play")}</span>
           </a>
           <span class="postit" aria-hidden="true">¡Toca la pizarra para jugar!</span>
@@ -341,7 +360,7 @@ main{flex:1;padding:34px 0 88px}
         <div class="board-tray" aria-hidden="true"><i></i><i></i><i></i></div>
         <figcaption class="board-cap">
           <span class="cap-text"><strong id="capTitle"></strong><span id="capWhere"></span></span>
-          <span class="dots">${JUEGOS.map(j => `<button type="button" aria-label="Ver ${esc(j.titulo)}"></button>`).join("")}</span>
+          <span class="dots">${ORDEN.map(j => `<button type="button" aria-label="Ver ${esc(j.titulo)}"></button>`).join("")}</span>
         </figcaption>
       </figure>
     </div>`;
@@ -350,20 +369,20 @@ main{flex:1;padding:34px 0 88px}
   // The whiteboard shows each game in turn; it stops while the mouse or focus is on it.
   function iniciarPizarra() {
     const screen = document.getElementById("screen");
-    if (!screen || !JUEGOS.length) return;
+    if (!screen || !ORDEN.length) return;
     const imgs = [...screen.querySelectorAll("img")];
     const dots = [...document.querySelectorAll(".dots button")];
     const board = screen.closest(".board");
     let actual = 0, timer = null;
     const mostrar = k => {
-      actual = (k + JUEGOS.length) % JUEGOS.length;
-      const j = JUEGOS[actual], s = seccion(j.seccion);
+      actual = (k + ORDEN.length) % ORDEN.length;
+      const j = ORDEN[actual];
       imgs.forEach((im, x) => im.classList.toggle("on", x === actual));
       dots.forEach((d, x) => d.setAttribute("aria-current", x === actual ? "true" : "false"));
       screen.href = j.archivo;
       screen.setAttribute("aria-label", "Jugar a " + j.titulo);
       document.getElementById("capTitle").textContent = j.titulo;
-      document.getElementById("capWhere").textContent = donde(s) + ", " + s.asignatura;
+      document.getElementById("capWhere").textContent = lugar(j);
     };
     const parar = () => { clearInterval(timer); timer = null; };
     const seguir = () => { parar(); if (!reduce && !document.hidden) timer = setInterval(() => mostrar(actual + 1), 4500); };
@@ -386,7 +405,7 @@ main{flex:1;padding:34px 0 88px}
     const claves = [...new Set(SECCIONES.map(s => s.etapa + "|" + s.curso))];
     const grupos = claves.map(k => {
       const secs = SECCIONES.filter(s => s.etapa + "|" + s.curso === k);
-      return `<div class="group" style="--n:${secs.length}">
+      return `<div class="group${secs.some(s => !s.idioma) ? " fiestas" : ""}" style="--n:${secs.length}">
         <h2 class="group-name">${esc(donde(secs[0]))}</h2>
         <div class="folders">${secs.map(carpeta).join("")}</div>
       </div>`;
@@ -398,8 +417,7 @@ main{flex:1;padding:34px 0 88px}
   function busqueda(q) {
     const palabras = norm(q).split(/\s+/).filter(Boolean);
     const hits = JUEGOS.filter(j => {
-      const s = seccion(j.seccion);
-      const t = norm([j.titulo, j.texto, j.unidad, s.asignatura, s.curso, s.etapa].join(" "));
+      const t = norm([j.titulo, j.texto, j.unidad, j.para || "", ...secsDe(j).map(seccion).flatMap(s => [s.asignatura, s.curso, s.etapa])].join(" "));
       return palabras.every(p => t.includes(p));
     });
     return `<section class="wrap block">
@@ -418,7 +436,7 @@ main{flex:1;padding:34px 0 88px}
         <span aria-hidden="true">${hojas(s)}</span>
         <div class="cover-front">
           <span class="ico">${icon("d-" + esc(s.dibujo))}</span>
-          <div><h1>${esc(s.asignatura)}</h1><p>${n ? `${cuantos(n)} ${idioma(s)} para ${esc(donde(s))}` : `Pronto habrá juegos ${idioma(s)}`}</p></div>
+          <div><h1>${esc(s.asignatura)}</h1><p>${!s.idioma ? (n ? `${cuantos(n)} para las fiestas del curso` : "Pronto habrá juegos para las fiestas del curso") : n ? `${cuantos(n)}${idioma(s)} para ${esc(donde(s))}` : `Pronto habrá juegos${idioma(s)}`}</p></div>
         </div>
       </div>
     </div>`;
@@ -432,11 +450,13 @@ main{flex:1;padding:34px 0 88px}
         <p><strong>Esta carpeta todavía está vacía.</strong><br>Muy pronto habrá juegos de ${esc(s.asignatura)} aquí.</p>
       </div></section>`;
     }
-    return [...new Set(js.map(j => j.unidad))].map(u => {
+    const unidades = [...new Set(js.map(j => j.unidad))];
+    if (s.id === "festividades") unidades.sort((a, b) => { const x = ordenUnidad(a), y = ordenUnidad(b); return x[0] - y[0] || x[1] - y[1]; });
+    return unidades.map(u => {
       const ju = js.filter(j => j.unidad === u);
       return `<section class="wrap block">
         <h2 class="unit-title">${esc(u)} <span>${cuantos(ju.length)}</span></h2>
-        <div class="cards">${ju.map(j => tarjeta(j)).join("")}</div>
+        <div class="cards">${ju.map(j => tarjeta(j, false, false, s)).join("")}</div>
       </section>`;
     }).join("");
   }

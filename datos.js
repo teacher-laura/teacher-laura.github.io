@@ -9,17 +9,35 @@
 
 // Cada sección es una carpeta de la página principal.
 // etapa: "Infantil" o "Primaria". curso: solo en Primaria.
-// idioma: "EN" (en inglés) o "ES" (en español).
-// dibujo: el dibujo de la carpeta: "ingles", "ciencias" o "sociales".
+// idioma: "EN" (en inglés) o "ES" (en español). La de Festividades no lleva: tiene de los dos.
+// dibujo: el dibujo de la carpeta: "ingles", "ciencias", "sociales" o "fiestas".
 // color: el color de la carpeta. Tiene que ser oscuro para que el texto blanco se lea bien.
 const SECCIONES = [
   { id: "infantil-english",    etapa: "Infantil", curso: "",               asignatura: "English",           dibujo: "ingles",   color: "#CF4128", idioma: "EN" },
   { id: "1-natural-science",   etapa: "Primaria", curso: "1º de Primaria", asignatura: "Natural Science",   dibujo: "ciencias", color: "#1E8449", idioma: "EN" },
   { id: "1-ciencias-sociales", etapa: "Primaria", curso: "1º de Primaria", asignatura: "Ciencias Sociales", dibujo: "sociales", color: "#2A66C8", idioma: "ES" },
   { id: "1-english",           etapa: "Primaria", curso: "1º de Primaria", asignatura: "English",           dibujo: "ingles",   color: "#CF4128", idioma: "EN" },
+  { id: "festividades",        etapa: "Todo el año", curso: "",            asignatura: "Festividades",      dibujo: "fiestas",  color: "#7B3FA8", idioma: "" },
 ];
 
-// seccion: el id de una de las SECCIONES de arriba.
+// Las fiestas del curso, en orden. Los juegos de la carpeta Festividades
+// llevan como "unidad" uno de estos nombres.
+// meses: los meses en que la portada enseña primero los juegos de esa fiesta
+//   (1 = enero ... 12 = diciembre). Fuera de esos meses salen al final.
+const FIESTAS = [
+  { nombre: "Halloween",         meses: [10] },
+  { nombre: "Christmas",         meses: [12] },
+  { nombre: "Día de la Paz",     meses: [1] },
+  { nombre: "Carnival",          meses: [2] },
+  { nombre: "St. Patrick's Day", meses: [3] },
+  { nombre: "Easter",            meses: [3, 4] },
+  { nombre: "Día del Libro",     meses: [4] },
+];
+
+// seccion: el id de una de las SECCIONES de arriba. Si un juego va en dos
+//   carpetas, pon las dos así: seccion: ["festividades", "1-english"].
+// para: solo en los juegos de Festividades: para quién es,
+//   por ejemplo "Infantil", "1º de Primaria" o "Infantil y 1º de Primaria".
 // unidad: el tema o unidad donde aparece dentro de su sección.
 // extras: "profe" (panel del profe), "lista" (lista de clase), "voz" (dice las palabras en voz alta).
 // fecha: el día en que se subió (año-mes-día). Los juegos de los
